@@ -9,20 +9,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class MiniVanPricingStrategy implements TransportPricingStrategy {
 
-    private static final double RATE_PER_KM_PER_KG = 3.0;
+    private static final double RATE = 3.0;
 
     @Override
     public double calculateShippingCharge(double distanceKm, double weightInKg) {
-        return distanceKm * weightInKg * RATE_PER_KM_PER_KG;
+        return distanceKm * weightInKg * RATE;
     }
 
     @Override
-    public double getRate() {
-        return RATE_PER_KM_PER_KG;
-    }
+    public double getRate() { return RATE; }
 
     @Override
-    public String getTransportModeName() {
-        return "Mini Van";
-    }
+    public String getTransportModeName() { return "MINI_VAN"; }
 }

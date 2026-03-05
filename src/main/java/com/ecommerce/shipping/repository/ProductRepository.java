@@ -7,14 +7,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
- * Repository interface for Product entity operations.
+ * Repository for Product entity operations.
  */
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
+    /** Find all products listed by a specific seller. */
     List<Product> findBySellerId(Long sellerId);
-
-    List<Product> findByCategory(String category);
-
-    List<Product> findByActiveTrue();
 }

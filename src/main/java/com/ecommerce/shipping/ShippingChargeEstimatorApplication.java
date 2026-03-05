@@ -5,11 +5,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 
 /**
- * Main entry point for the E-Commerce Shipping Charge Estimator application.
- * <p>
- * This application simulates a B2B e-commerce marketplace that helps Kirana stores
- * discover and order the products they need to run their shops.
- * </p>
+ * Entry point for the E-Commerce Shipping Charge Estimator application.
+ *
+ * Simulates a B2B e-commerce marketplace that helps Kirana stores
+ * discover and order products, with intelligent shipping charge calculation.
  */
 @SpringBootApplication
 @EnableCaching

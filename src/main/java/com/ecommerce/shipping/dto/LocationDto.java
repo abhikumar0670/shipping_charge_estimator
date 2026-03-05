@@ -3,15 +3,12 @@ package com.ecommerce.shipping.dto;
 import lombok.*;
 
 /**
- * DTO representing a geographic location with latitude and longitude.
+ * DTO representing a geographic location.
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
 @Builder
 public class LocationDto {
-
-    private Double lat;
-    private Double lng;
+    private Double latitude;
+    private Double longitude;
 }

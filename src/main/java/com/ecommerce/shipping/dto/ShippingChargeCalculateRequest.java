@@ -5,12 +5,16 @@ import lombok.*;
 
 /**
  * Request DTO for the combined shipping charge calculation API.
- * Accepts seller ID, customer ID, and delivery speed.
+ *
+ * Sample request:
+ * {
+ *   "sellerId": 1,
+ *   "customerId": 2,
+ *   "deliverySpeed": "express"
+ * }
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
 @Builder
 public class ShippingChargeCalculateRequest {
 
@@ -22,6 +26,6 @@ public class ShippingChargeCalculateRequest {
     @Positive(message = "Customer ID must be a positive number")
     private Long customerId;
 
-    @NotBlank(message = "Delivery speed is required")
+    @NotBlank(message = "Delivery speed is required (standard / express)")
     private String deliverySpeed;
 }

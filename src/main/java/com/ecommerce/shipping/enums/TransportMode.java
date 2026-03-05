@@ -1,15 +1,12 @@
 package com.ecommerce.shipping.enums;
 
 /**
- * Enum representing transport modes based on shipping distance.
- * <p>
- * Each transport mode has a distance threshold and per-km-per-kg rate:
- * <ul>
- *   <li>MINI_VAN: 0–100 km, ₹3 per km per kg</li>
- *   <li>TRUCK: 100–500 km, ₹2 per km per kg</li>
- *   <li>AEROPLANE: 500+ km, ₹1 per km per kg</li>
- * </ul>
- * </p>
+ * Transport modes determined by shipping distance.
+ *
+ * Rules:
+ *   0–100 km   → MINI_VAN   → ₹3 per km per kg
+ *   100–500 km → TRUCK      → ₹2 per km per kg
+ *   500+ km    → AEROPLANE  → ₹1 per km per kg
  */
 public enum TransportMode {
 
@@ -22,34 +19,24 @@ public enum TransportMode {
     private final double ratePerKmPerKg;
     private final String displayName;
 
-    TransportMode(double minDistanceKm, double maxDistanceKm, double ratePerKmPerKg, String displayName) {
+    TransportMode(double minDistanceKm, double maxDistanceKm,
+                  double ratePerKmPerKg, String displayName) {
         this.minDistanceKm = minDistanceKm;
         this.maxDistanceKm = maxDistanceKm;
         this.ratePerKmPerKg = ratePerKmPerKg;
         this.displayName = displayName;
     }
 
-    public double getMinDistanceKm() {
-        return minDistanceKm;
-    }
-
-    public double getMaxDistanceKm() {
-        return maxDistanceKm;
-    }
-
-    public double getRatePerKmPerKg() {
-        return ratePerKmPerKg;
-    }
-
-    public String getDisplayName() {
-        return displayName;
-    }
+    public double getMinDistanceKm()  { return minDistanceKm; }
+    public double getMaxDistanceKm()  { return maxDistanceKm; }
+    public double getRatePerKmPerKg() { return ratePerKmPerKg; }
+    public String getDisplayName()    { return displayName; }
 
     /**
-     * Determines the appropriate transport mode based on the given distance.
+     * Determines the transport mode based on distance.
      *
-     * @param distanceKm the distance in kilometers
-     * @return the corresponding TransportMode
+     * @param distanceKm distance in kilometers
+     * @return the matching TransportMode
      * @throws IllegalArgumentException if distance is negative
      */
     public static TransportMode fromDistance(double distanceKm) {
@@ -61,7 +48,6 @@ public enum TransportMode {
                 return mode;
             }
         }
-        // Fallback for exactly 500 km (edge case)
-        return AEROPLANE;
+        return AEROPLANE; // fallback for boundary
     }
 }

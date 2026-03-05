@@ -2,33 +2,27 @@ package com.ecommerce.shipping.strategy;
 
 /**
  * Strategy interface for transport pricing calculations.
- * <p>
- * Implementations calculate shipping costs based on distance and weight
- * for their specific transport mode.
- * </p>
+ *
+ * Each implementation encapsulates the pricing logic for a specific transport mode.
+ * This follows the Strategy Pattern so new transport modes can be added
+ * without modifying existing code (Open/Closed Principle).
  */
 public interface TransportPricingStrategy {
 
     /**
-     * Calculates the shipping charge for a given distance and weight.
+     * Calculates the base transport cost (before delivery-speed charges).
      *
-     * @param distanceKm  distance in kilometers
-     * @param weightInKg  weight of the product in kilograms
-     * @return the calculated shipping charge in INR
+     * Formula: distance * weight * rate
+     *
+     * @param distanceKm distance in kilometers
+     * @param weightInKg weight of the product in kilograms
+     * @return shipping charge in INR (₹)
      */
     double calculateShippingCharge(double distanceKm, double weightInKg);
 
-    /**
-     * Returns the rate per km per kg for this transport mode.
-     *
-     * @return rate in INR per km per kg
-     */
+    /** @return rate per km per kg for this transport mode */
     double getRate();
 
-    /**
-     * Returns the display name of this transport mode.
-     *
-     * @return transport mode display name
-     */
+    /** @return human-readable name of this transport mode */
     String getTransportModeName();
 }
